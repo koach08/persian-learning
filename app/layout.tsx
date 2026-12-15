@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import DailyGoalToast from "@/components/DailyGoalToast";
+import AccessGate from "@/components/AccessGate";
 
 const vazirmatn = localFont({
   src: "../public/fonts/Vazirmatn-Variable.woff2",
@@ -45,6 +46,7 @@ export default function RootLayout({
         </main>
         <BottomNav />
         <DailyGoalToast />
+        <AccessGate />
         <script
           dangerouslySetInnerHTML={{
             __html: `
