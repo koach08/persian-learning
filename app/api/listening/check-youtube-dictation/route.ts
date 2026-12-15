@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+import { getOpenAIClient } from "@/lib/openai-server";
 
 export async function POST(req: NextRequest) {
   const { transcript, userInput, videoTitle } = await req.json();
 
   try {
+    const openai = getOpenAIClient();
     const completion = await openai.chat.completions.create({
       model: "gpt-4.1",
       max_tokens: 800,

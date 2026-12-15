@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+import { getOpenAIClient } from "@/lib/openai-server";
 
 const LEVEL_INSTRUCTIONS: Record<string, string> = {
   A1: `- Use only the most basic vocabulary (greetings, family, food, colors, numbers)
@@ -154,6 +152,7 @@ export async function POST(req: NextRequest) {
   // Review mode — analyze full conversation and return structured feedback
   if (mode === "review") {
     try {
+      const openai = getOpenAIClient();
       const cleanMessages = (messages || []).filter(
         (m: { role: string }) => m.role !== "system"
       );
@@ -186,6 +185,7 @@ export async function POST(req: NextRequest) {
   );
 
   try {
+    const openai = getOpenAIClient();
     const completion = await openai.chat.completions.create({
       model: "gpt-4.1",
       max_tokens: 500,

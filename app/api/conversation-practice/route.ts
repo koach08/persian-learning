@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+import { getOpenAIClient } from "@/lib/openai-server";
 
 function getTurnCount(level: string): { aiTurns: number; userTurns: number; wordCount: string } {
   switch (level) {
@@ -17,6 +15,7 @@ export async function POST(req: NextRequest) {
   const { action, scenarioId, scenarioTitle, level, userText, expectedText, alternatives } = await req.json();
 
   try {
+    const openai = getOpenAIClient();
     if (action === "generate") {
       const { aiTurns, userTurns, wordCount } = getTurnCount(level);
       const totalTurns = aiTurns + userTurns;
